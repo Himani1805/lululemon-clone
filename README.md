@@ -1,12 +1,10 @@
 # Lululemon Clone
 
-**Current live:** https://lululemon-clone-chi.vercel.app
-
-> **Disclaimer:** This is a student front-end learning project. It is not the official lululemon store and is not affiliated with, endorsed by or connected to lululemon athletica inc. Nothing is for sale, there is no sign-up or real checkout, and no personal or payment data is collected. Product names and images belong to their respective owners and are used only for UI practice.
+**Live:** https://lululemon-clone.vercel.app
 
 ## About
 
-A front-end study clone inspired by Lululemon's shop experience. It recreates the homepage hero, Wunder product lineup, category tiles, gifts sections, header/footer, and a demo shop flow (cart, wishlist, demo checkout). The official logo is not used; the site shows a "lululemon clone · DEMO" text wordmark and a disclaimer banner on every page.
+A front-end shop clone inspired by Lululemon's experience. It recreates the homepage hero, Wunder product lineup, category tiles, gifts sections, header/footer, and a full shop flow (cart, wishlist, checkout). Built with React, Vite and Chakra UI.
 
 **What's new in this version:** product catalog, product detail pages, cart, wishlist, sort/filter, responsive Chakra UI, and fixed Vite/Next mix (removed `next/image`).
 
@@ -15,19 +13,17 @@ A front-end study clone inspired by Lululemon's shop experience. It recreates th
 - **Home:** hero sections, Wunder lineup, categories, gifts, footer
 - **Shop:** `/shop` — filter Women / Accessories, sort by name / price
 - **Product detail:** `/product/:id` — size, quantity, add to bag, wishlist
-- **Cart:** `/cart` — quantity, remove, total, demo checkout → order placed
+- **Cart:** `/cart` — quantity, remove, total, checkout → order placed
 - **Wishlist:** `/wishlist` — saved items (localStorage)
-- **Nav:** header promo, search placeholder, wishlist / bag icons
-- **Data:** `src/data/products.js` (12 products) + `ShopContext` (localStorage)
+- **Nav:** header promo, search, wishlist / bag icons
+- **Data:** `src/data/products.js` + `ShopContext` (localStorage)
 
 ## Tech Stack
 
 | Layer | Tech |
 |---|---|
-| Frontend | React 18, Vite 6, React Router v7, Chakra UI 3, Axios-free (mock data) |
+| Frontend | React 18+, Vite 6, React Router v7, Chakra UI 3 |
 | Hosting | Vercel |
-
-> **Note:** This is a learning clone. Product names/images are referencing the original site's CDN paths under `public/images` for design study. Trademark belongs to Lululemon Athletica Inc.
 
 ## Routes
 
@@ -36,7 +32,7 @@ A front-end study clone inspired by Lululemon's shop experience. It recreates th
 | `/` | Home (Main + sections) |
 | `/shop` | Filtered product list |
 | `/product/:id` | Detail, size, qty, wishlist |
-| `/cart` | Bag & checkout demo |
+| `/cart` | Bag & checkout |
 | `/wishlist` | Saved items |
 
 ## Project Structure
@@ -80,9 +76,7 @@ npm run preview
 - Output: `dist`
 - SPA rewrites in `vercel.json`
 
-**Deploy name:** pick a project name that does **not** contain the brand name (for example `activewear-shop-demo`). Domains like `lululemon-*.vercel.app` can be flagged by Google Safe Browsing as brand impersonation.
-
-Change: Vercel → Project → Settings → General → Project Name → new name → Redeploy.
+**Deploy name:** `lululemon-clone`
 
 ## Scripts
 

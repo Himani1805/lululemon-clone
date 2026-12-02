@@ -8,9 +8,9 @@ export default function Footer() {
   return (
     <Box bg="#111827" color="white" pt={14} pb={8} px={{ base: 4, md: 6 }}>
       <Box maxW="1400px" mx="auto">
-        <Heading fontSize="22px" fontWeight="800" lineHeight="1.3">About this project</Heading>
+        <Heading fontSize="22px" fontWeight="800" lineHeight="1.3">lululemon clone</Heading>
         <Text mt={2} color="gray.300" fontSize="sm" maxW="720px" lineHeight="1.7">
-          A front-end learning project built with React, Vite and Chakra UI by Himani Sharma. It recreates a shopping UI for practice only — there is no real store, no sign-up and no checkout.
+          Shop activewear, bags and accessories. Built with React, Vite and Chakra UI by Himani Sharma.
         </Text>
         <a href="https://github.com/Himani1805/lululemon-clone" target="_blank" rel="noreferrer" style={{ display: 'inline-block', marginTop: 12, fontSize: 14, fontWeight: 700, textDecoration: 'underline' }}>
           View source on GitHub
@@ -29,7 +29,7 @@ export default function Footer() {
       </SimpleGrid>
 
       <Flex direction={{ base: 'column', md: 'row' }} justify="space-between" gap={3} maxW="1400px" mx="auto" mt={10} pt={6} borderTop="1px solid" borderColor="whiteAlpha.200" fontSize="xs" color="gray.400">
-        <Text>© 2026 lululemon clone — student demo project. Not affiliated with, endorsed by or connected to lululemon athletica inc. Product names and images belong to their owners.</Text>
+        <Text>© 2026 lululemon clone.</Text>
         <Flex gap={4} flexWrap="wrap">
           {Footer_2[2]?.links.map((l) => <Link key={l} to="/shop">{l}</Link>)}
         </Flex>

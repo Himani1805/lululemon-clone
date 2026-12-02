@@ -1,6 +1,6 @@
 export const Footer_1 = [
     {
-      title: "DEMO PAGES",
+      title: "PAGES",
       links: ["Shop", "Wishlist", "Bag", "Product details"],
     },
     {

@@ -43,10 +43,9 @@ export default function Navbar() {
           {open ? <MdClose size={24} /> : <MdMenu size={24} />}
         </IconButton>
 
-        <Link to="/" aria-label="lululemon clone demo home">
+        <Link to="/" aria-label="lululemon clone home">
           <Flex align="center" gap={2}>
             <Text fontWeight="800" fontSize={{ base: '16px', md: '18px' }} letterSpacing="-0.02em" whiteSpace="nowrap">lululemon clone</Text>
-            <Box as="span" bg="#111827" color="white" fontSize="10px" fontWeight="800" letterSpacing="0.08em" px={1.5} py={0.5} borderRadius="4px">DEMO</Box>
           </Flex>
         </Link>
 

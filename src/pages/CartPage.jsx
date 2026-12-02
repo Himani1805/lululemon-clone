@@ -16,8 +16,8 @@ export default function CartPage() {
     return (
       <Box maxW="700px" mx="auto" px={4} py={20} textAlign="center">
         <Text fontSize="56px">🎉</Text>
-        <Heading mt={3}>Demo checkout complete</Heading>
-        <Text mt={3} color="gray.600">This is a demo — no order was created, nothing was charged and no details were collected.</Text>
+        <Heading mt={3}>Order placed</Heading>
+        <Text mt={3} color="gray.600">Thank you for shopping with us.</Text>
         <Link to="/shop"><Button mt={6} bg="black" color="white" borderRadius="full" px={8}>Continue shopping</Button></Link>
       </Box>
     )
@@ -67,9 +67,8 @@ export default function CartPage() {
       <Flex direction={{ base: 'column', sm: 'row' }} gap={4} justify="space-between" mt={8} align={{ base: 'stretch', sm: 'center' }} p={5} border="1px solid" borderColor="gray.200" borderRadius="16px">
         <Box>
           <Text fontSize="lg" fontWeight="800">Subtotal ${cartTotal}</Text>
-          <Text fontSize="xs" color="gray.500">Demo store — no payment is taken and no card details are ever requested.</Text>
         </Box>
-        <Button size="lg" h="52px" px={10} bg="black" color="white" borderRadius="full" onClick={() => setPlaced(true)}>Try demo checkout</Button>
+        <Button size="lg" h="52px" px={10} bg="black" color="white" borderRadius="full" onClick={() => setPlaced(true)}>Checkout</Button>
       </Flex>
 
       <Link to="/shop"><Button mt={6} variant="ghost">← Continue shopping</Button></Link>
