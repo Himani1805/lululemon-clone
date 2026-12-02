@@ -42,7 +42,7 @@ export default function Hero() {
             </Link>
           </Flex>
 
-          <Text mt={5} fontSize="12px" color="#9CA3AF" letterSpacing="0.02em">★ 4.8 · Loved by 100k+ members · Studio Points on every order</Text>
+          <Text mt={5} fontSize="12px" color="#9CA3AF" letterSpacing="0.02em">Loved by 100k+ members · Studio Points on every order</Text>
         </Box>
 
         {/* Right — image with premium card */}
@@ -62,16 +62,10 @@ export default function Hero() {
             <Box>
               <Text fontSize="11px" fontWeight="800" letterSpacing="0.14em" color="#6B7280" textTransform="uppercase">Most loved</Text>
               <Text fontWeight="800" fontSize="16px" mt={1} letterSpacing="-0.01em">The Wunder lineup.</Text>
-              <Text color="#6B7280" fontSize="13px">From $98 · ★ 4.8</Text>
             </Box>
             <Link to="/shop">
               <Button size="md" h="46px" px={6} bg="#111827" color="white" borderRadius="full" fontWeight="700" flexShrink={0}>Shop now</Button>
             </Link>
-          </Box>
-
-          {/* Price tag pill — top right */}
-          <Box position="absolute" top={5} right={5} bg="white" borderRadius="full" px={4} py={2} fontSize="12px" fontWeight="800" boxShadow="md">
-            $98 – $118
           </Box>
         </Box>
       </Flex>
