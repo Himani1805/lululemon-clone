@@ -4,19 +4,19 @@ import React from 'react'
 export default function Header() {
   return (
     <>
-      <Box bg="black" color="white" px={{ base: 3, md: 6 }} py={2} position="relative">
-        <Flex maxW="1400px" mx="auto" align="center" justify="center" position="relative">
-          <Text fontSize={{ base: 'xs', md: 'sm' }} textAlign="center" flex="1">
+      <Box bg="black" color="white" px={{ base: 3, md: 6 }} py={2.5}>
+        <Box maxW="1400px" mx="auto" display="grid" gridTemplateColumns={{ base: '1fr', md: '1fr auto 1fr' }} alignItems="center" gap={2}>
+          <Text fontSize={{ base: 'xs', md: 'sm' }} textAlign="center" gridColumn={{ base: '1', md: '2' }}>
             <strong>Wrap up gifts</strong> the Radio City Rockettes&reg; swear by.{' '}
-            <ChakraLink href="/shop" textDecoration="underline" fontWeight="700" _hover={{ opacity: 0.8 }}>Shop What&apos;s New</ChakraLink>
+            <ChakraLink href="/shop" textDecoration="underline" textUnderlineOffset="2px" fontWeight="700" _hover={{ opacity: 0.8 }}>Shop What&apos;s New</ChakraLink>
           </Text>
-          <Flex gap={4} fontSize="xs" display={{ base: 'none', md: 'flex' }} position="absolute" right={0}>
+          <Flex gap={4} fontSize="xs" display={{ base: 'none', md: 'flex' }} gridColumn="3" justifyContent="flex-end" whiteSpace="nowrap">
             <ChakraLink href="/shop" _hover={{ opacity: 0.8 }}>Store Locator</ChakraLink>
             <ChakraLink href="/shop" _hover={{ opacity: 0.8 }}>Gift Cards</ChakraLink>
             <ChakraLink href="/shop" _hover={{ opacity: 0.8 }}>Get Help</ChakraLink>
             <ChakraLink href="/shop" _hover={{ opacity: 0.8 }}>USA</ChakraLink>
           </Flex>
-        </Flex>
+        </Box>
       </Box>
 
       <Box bg="#FEF3C7" color="#78350F" borderBottom="1px solid" borderColor="#FCD34D" px={{ base: 3, md: 6 }} py={2} role="note">
