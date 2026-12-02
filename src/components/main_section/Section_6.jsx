@@ -13,7 +13,7 @@ export default function Section_6() {
       <Heading mt={3} fontSize={{ base: '28px', md: '40px' }} fontWeight="800" lineHeight="1.25">One for them, make it two.</Heading>
       <Text mt={3} color="gray.600">Small gifts, big love — all under $50.</Text>
 
-      <SimpleGrid columns={{ base: 2, sm: 2, md: 4 }} spacing={{ base: 4, md: 6 }} mt={{ base: 8, md: 10 }} textAlign="left">
+      <SimpleGrid columns={{ base: 2, sm: 2, md: 4 }} spacingX={{ base: 4, md: 8 }} spacingY={{ base: 8, md: 12 }} mt={{ base: 8, md: 10 }} textAlign="left">
         {GIFTS.map((p, i) => (
           <ProductCard key={p.id} product={p} lazy={i > 1} />
         ))}

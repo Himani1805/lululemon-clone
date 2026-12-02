@@ -30,9 +30,9 @@ export default function ProductCard({ product, lazy = false }) {
             </Badge>
           )}
         </Box>
-        <Box p={{ base: 3, md: 4 }}>
-          <Text fontSize="sm" fontWeight="700" noOfLines={2} lineHeight="1.35" minH="38px">{product.name}</Text>
-          <Text mt={1.5} fontSize="sm" color="gray.700">
+        <Box p={{ base: 4, md: 5 }} pt={{ base: 3, md: 4 }}>
+          <Text fontSize="sm" fontWeight="700" noOfLines={2} lineHeight="1.45" minH="40px">{product.name}</Text>
+          <Text mt={2} fontSize="sm" color="gray.700" mb={1}>
             <strong>{product.priceLabel}</strong>
             {product.rating ? ` · ★ ${product.rating}` : ''}
           </Text>
