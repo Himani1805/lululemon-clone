@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <Box bg="#111827" color="white" pt={14} pb={8} px={{ base: 4, md: 6 }}>
       <Box maxW="1400px" mx="auto">
-        <Heading fontSize="22px" fontWeight="800" lineHeight="1.3">lululemon clone</Heading>
+        <Heading fontSize="22px" fontWeight="800" lineHeight="1.3">lululemon</Heading>
         <Text mt={2} color="gray.300" fontSize="sm" maxW="720px" lineHeight="1.7">
           Shop activewear, bags and accessories. Built with React, Vite and Chakra UI by Himani Sharma.
         </Text>
@@ -29,7 +29,7 @@ export default function Footer() {
       </SimpleGrid>
 
       <Flex direction={{ base: 'column', md: 'row' }} justify="space-between" gap={3} maxW="1400px" mx="auto" mt={10} pt={6} borderTop="1px solid" borderColor="whiteAlpha.200" fontSize="xs" color="gray.400">
-        <Text>© 2026 lululemon clone.</Text>
+        <Text>© 2026 lululemon.</Text>
         <Flex gap={4} flexWrap="wrap">
           {Footer_2[2]?.links.map((l) => <Link key={l} to="/shop">{l}</Link>)}
         </Flex>
