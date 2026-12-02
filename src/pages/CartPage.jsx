@@ -6,7 +6,7 @@ import { useShop } from '../context/ShopContext'
 const FREE_SHIP = 75
 
 export default function CartPage() {
-  const { cart, cartTotal, removeFromCart, updateQty, clearCart } = useShop()
+  const { cart, cartTotal, removeFromCart, updateQty } = useShop()
 
   const remaining = FREE_SHIP - cartTotal
   const pct = Math.min(100, (cartTotal / FREE_SHIP) * 100)
@@ -56,7 +56,7 @@ export default function CartPage() {
         <Box>
           <Text fontSize="lg" fontWeight="800">Subtotal ${cartTotal}</Text>
         </Box>
-        <Button size="lg" h="52px" px={10} bg="black" color="white" borderRadius="full" onClick={() => clearCart()}>Checkout</Button>
+        <Link to="/checkout"><Button size="lg" h="52px" px={10} bg="black" color="white" borderRadius="full">Checkout</Button></Link>
       </Flex>
 
       <Link to="/shop"><Button mt={6} variant="ghost">← Continue shopping</Button></Link>

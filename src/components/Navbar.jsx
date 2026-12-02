@@ -67,7 +67,7 @@ export default function Navbar() {
           <Link to="/cart" aria-label={`Bag, ${cartCount} items`}>
             <Box position="relative"><BsCart size={22} />{cartCount > 0 && <Badge position="absolute" top="-8px" right="-10px" bg="black" color="white" borderRadius="full" fontSize="10px" px={1.5}>{cartCount}</Badge>}</Box>
           </Link>
-          <FaRegCircleUser size={22} display={{ base: 'none', sm: 'block' }} />
+          <Link to="/login" aria-label="Account"><FaRegCircleUser size={22} display={{ base: 'none', sm: 'block' }} /></Link>
         </Flex>
       </Flex>
 
