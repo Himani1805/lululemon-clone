@@ -1,5 +1,5 @@
 import { Badge, Box, Button, Flex, HStack, IconButton, Input, Text } from '@chakra-ui/react'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { FaRegCircleUser } from 'react-icons/fa6'
 import { RiHeart2Line } from 'react-icons/ri'
@@ -20,7 +20,15 @@ export default function Navbar() {
   const { cartCount, wishlist } = useShop()
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
+  const [scrolled, setScrolled] = useState(false)
   const navigate = useNavigate()
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const submit = (e) => {
     e.preventDefault()
@@ -29,13 +37,13 @@ export default function Navbar() {
   }
 
   return (
-    <Box bg="white" borderBottom="1px solid" borderColor="gray.200" position="sticky" top={0} zIndex={50}>
+    <Box bg="white" borderBottom="1px solid" borderColor="gray.200" position="sticky" top={0} zIndex={50} boxShadow={scrolled ? '0 6px 24px rgba(0,0,0,0.08)' : 'none'}>
       <Flex px={{ base: 3, md: 6 }} py={3} align="center" gap={3} maxW="1400px" mx="auto">
-        <IconButton display={{ base: 'flex', md: 'none' }} aria-label="Menu" variant="ghost" onClick={() => setOpen(!open)}>
+        <IconButton display={{ base: 'flex', md: 'none' }} aria-label="Toggle menu" variant="ghost" onClick={() => setOpen(!open)}>
           {open ? <MdClose size={24} /> : <MdMenu size={24} />}
         </IconButton>
 
-        <Link to="/" aria-label="Home">
+        <Link to="/" aria-label="lululemon home">
           <img src="/images/logo.svg" alt="lululemon" style={{ width: '120px', height: 'auto', display: 'block' }} />
         </Link>
 
@@ -47,47 +55,38 @@ export default function Navbar() {
           ))}
         </HStack>
 
-        <Flex ml="auto" align="center" gap={2} bg="gray.100" borderRadius="full" px={3} py={1.5} display={{ base: 'none', md: 'flex' }}>
+        <Flex ml="auto" align="center" gap={2} bg="gray.100" borderRadius="full" px={3} py={1.5} display={{ base: 'none', md: 'flex' }} _focusWithin={{ bg: 'gray.200' }}>
           <MdOutlineSearch size={18} />
-          <form onSubmit={submit}>
-            <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" size="xs" bg="transparent" border="none" _focus={{ outline: 'none', boxShadow: 'none' }} w="140px" />
-          </form>
+          <form onSubmit={submit}><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" style={{ border: 'none', background: 'transparent', outline: 'none', width: 140, fontSize: 13 }} /></form>
         </Flex>
 
         <Flex align="center" gap={4} ml={{ base: 'auto', md: 2 }}>
-          <Link to="/wishlist" aria-label="Wishlist">
-            <Box position="relative">
-              <RiHeart2Line size={22} />
-              {wishlist.length > 0 && (
-                <Badge position="absolute" top="-8px" right="-10px" bg="black" color="white" borderRadius="full" fontSize="10px" px={1.5}>{wishlist.length}</Badge>
-              )}
-            </Box>
+          <Link to="/wishlist" aria-label={`Wishlist, ${wishlist.length} items`}>
+            <Box position="relative"><RiHeart2Line size={22} />{wishlist.length > 0 && <Badge position="absolute" top="-8px" right="-10px" bg="black" color="white" borderRadius="full" fontSize="10px" px={1.5}>{wishlist.length}</Badge>}</Box>
           </Link>
-          <Link to="/cart" aria-label="Cart">
-            <Box position="relative">
-              <BsCart size={22} />
-              {cartCount > 0 && (
-                <Badge position="absolute" top="-8px" right="-10px" bg="black" color="white" borderRadius="full" fontSize="10px" px={1.5}>{cartCount}</Badge>
-              )}
-            </Box>
+          <Link to="/cart" aria-label={`Bag, ${cartCount} items`}>
+            <Box position="relative"><BsCart size={22} />{cartCount > 0 && <Badge position="absolute" top="-8px" right="-10px" bg="black" color="white" borderRadius="full" fontSize="10px" px={1.5}>{cartCount}</Badge>}</Box>
           </Link>
           <FaRegCircleUser size={22} display={{ base: 'none', sm: 'block' }} />
         </Flex>
       </Flex>
 
-      {/* Mobile menu */}
       {open && (
-        <Box display={{ base: 'block', md: 'none' }} px={4} pb={4} borderTop="1px solid" borderColor="gray.100">
+        <Box display={{ base: 'block', md: 'none' }} px={4} pb={5} pt={2} borderTop="1px solid" borderColor="gray.100" maxH="70vh" overflowY="auto" bg="white">
           <form onSubmit={submit} style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
             <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products…" size="sm" />
             <Button type="submit" size="sm" bg="black" color="white">Go</Button>
           </form>
-          <Flex direction="column" gap={1}>
+          <Flex direction="column">
             {NAV.map((item) => (
               <Link key={item.label} to={item.to} onClick={() => setOpen(false)}>
-                <Text py={2} fontWeight="700" fontSize="sm" color={item.red ? 'red.600' : 'black'} borderBottom="1px solid" borderColor="gray.100">{item.label}</Text>
+                <Text py={3} fontWeight="700" fontSize="sm" color={item.red ? 'red.600' : 'black'} borderBottom="1px solid" borderColor="gray.100">{item.label}</Text>
               </Link>
             ))}
+            <Flex gap={3} pt={4}>
+              <Link to="/wishlist" onClick={() => setOpen(false)}><Button size="sm" variant="outline" flex="1">Wishlist ({wishlist.length})</Button></Link>
+              <Link to="/cart" onClick={() => setOpen(false)}><Button size="sm" bg="black" color="white" flex="1">Bag ({cartCount})</Button></Link>
+            </Flex>
           </Flex>
         </Box>
       )}
