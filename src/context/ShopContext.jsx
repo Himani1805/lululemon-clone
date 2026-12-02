@@ -31,6 +31,10 @@ export function ShopProvider({ children }) {
     setCart((prev) => prev.filter((i) => i.key !== key))
   }
 
+  function clearCart() {
+    setCart([])
+  }
+
   function updateQty(key, qty) {
     setCart((prev) => prev.map((i) => (i.key === key ? { ...i, qty: Math.max(1, qty) } : i)))
   }
@@ -51,7 +55,7 @@ export function ShopProvider({ children }) {
   const cartTotal = cart.reduce((s, i) => s + i.price * i.qty, 0)
 
   const value = useMemo(
-    () => ({ cart, cartCount, cartTotal, wishlist, addToCart, removeFromCart, updateQty, toggleWishlist, isWishlist }),
+    () => ({ cart, cartCount, cartTotal, wishlist, addToCart, removeFromCart, clearCart, updateQty, toggleWishlist, isWishlist }),
     [cart, wishlist, cartCount, cartTotal]
   )
 

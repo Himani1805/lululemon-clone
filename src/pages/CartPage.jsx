@@ -1,27 +1,15 @@
 import { Box, Button, Flex, Heading, Image, Text } from '@chakra-ui/react'
-import React, { useState } from 'react'
+import React from 'react'
 import { Link } from 'react-router-dom'
 import { useShop } from '../context/ShopContext'
 
 const FREE_SHIP = 75
 
 export default function CartPage() {
-  const { cart, cartTotal, removeFromCart, updateQty } = useShop()
-  const [placed, setPlaced] = useState(false)
+  const { cart, cartTotal, removeFromCart, updateQty, clearCart } = useShop()
 
   const remaining = FREE_SHIP - cartTotal
   const pct = Math.min(100, (cartTotal / FREE_SHIP) * 100)
-
-  if (placed) {
-    return (
-      <Box maxW="700px" mx="auto" px={4} py={20} textAlign="center">
-        <Text fontSize="56px">🎉</Text>
-        <Heading mt={3}>Order placed</Heading>
-        <Text mt={3} color="gray.600">Thank you for shopping with us.</Text>
-        <Link to="/shop"><Button mt={6} bg="black" color="white" borderRadius="full" px={8}>Continue shopping</Button></Link>
-      </Box>
-    )
-  }
 
   if (cart.length === 0) {
     return (
@@ -68,7 +56,7 @@ export default function CartPage() {
         <Box>
           <Text fontSize="lg" fontWeight="800">Subtotal ${cartTotal}</Text>
         </Box>
-        <Button size="lg" h="52px" px={10} bg="black" color="white" borderRadius="full" onClick={() => setPlaced(true)}>Checkout</Button>
+        <Button size="lg" h="52px" px={10} bg="black" color="white" borderRadius="full" onClick={() => clearCart()}>Checkout</Button>
       </Flex>
 
       <Link to="/shop"><Button mt={6} variant="ghost">← Continue shopping</Button></Link>
