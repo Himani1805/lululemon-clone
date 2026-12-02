@@ -45,6 +45,7 @@ export default function Navbar() {
 
         <Link to="/" aria-label="lululemon home">
           <Flex align="center" gap={2}>
+            <Box as="span" display="flex" alignItems="center" justifyContent="center" w="28px" h="28px" borderRadius="full" bg="#E31837" color="white" fontSize="16px" fontWeight="900" fontStyle="italic">A</Box>
             <Text fontWeight="800" fontSize={{ base: '16px', md: '18px' }} letterSpacing="-0.02em" whiteSpace="nowrap">lululemon</Text>
           </Flex>
         </Link>
