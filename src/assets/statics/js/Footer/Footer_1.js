@@ -1,7 +1,7 @@
 export const Footer_1 = [
     {
-      title: "MY ACCOUNT",
-      links: ["Membership Program", "Sign In", "Register", "Order Status", "Returns"],
+      title: "DEMO PAGES",
+      links: ["Shop", "Wishlist", "Bag", "Product details"],
     },
     {
       title: "HELP",

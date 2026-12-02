@@ -1,11 +1,12 @@
 # Lululemon Clone
 
-**Live (suggested rename):** https://lululemon-clone-studio.vercel.app  
 **Current live:** https://lululemon-clone-chi.vercel.app
+
+> **Disclaimer:** This is a student front-end learning project. It is not the official lululemon store and is not affiliated with, endorsed by or connected to lululemon athletica inc. Nothing is for sale, there is no sign-up or real checkout, and no personal or payment data is collected. Product names and images belong to their respective owners and are used only for UI practice.
 
 ## About
 
-A front-end study clone inspired by Lululemon's shop experience. It recreates the homepage hero, Wunder product lineup, category tiles, gifts sections, header/footer, and a working shop flow — without copying stock photos or branding assets.
+A front-end study clone inspired by Lululemon's shop experience. It recreates the homepage hero, Wunder product lineup, category tiles, gifts sections, header/footer, and a demo shop flow (cart, wishlist, demo checkout). The official logo is not used; the site shows a "lululemon clone · DEMO" text wordmark and a disclaimer banner on every page.
 
 **What's new in this version:** product catalog, product detail pages, cart, wishlist, sort/filter, responsive Chakra UI, and fixed Vite/Next mix (removed `next/image`).
 
@@ -79,9 +80,9 @@ npm run preview
 - Output: `dist`
 - SPA rewrites in `vercel.json`
 
-**Suggested deploy name:** `lululemon-clone-studio`
+**Deploy name:** pick a project name that does **not** contain the brand name (for example `activewear-shop-demo`). Domains like `lululemon-*.vercel.app` can be flagged by Google Safe Browsing as brand impersonation.
 
-Change: Vercel → Project → Settings → General → Project Name → `lululemon-clone-studio` → Redeploy → `https://lululemon-clone-studio.vercel.app`
+Change: Vercel → Project → Settings → General → Project Name → new name → Redeploy.
 
 ## Scripts
 
