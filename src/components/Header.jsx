@@ -8,13 +8,13 @@ export default function Header() {
         <Box maxW="1400px" mx="auto" display="grid" gridTemplateColumns={{ base: '1fr', md: '1fr auto 1fr' }} alignItems="center" gap={2}>
           <Text fontSize={{ base: 'xs', md: 'sm' }} textAlign="center" gridColumn={{ base: '1', md: '2' }}>
             <strong>Wrap up gifts</strong> the Radio City Rockettes&reg; swear by.{' '}
-            <ChakraLink href="/shop" textDecoration="underline" textUnderlineOffset="2px" fontWeight="700" _hover={{ opacity: 0.8 }}>Shop What&apos;s New</ChakraLink>
+            <ChakraLink href="/shop" color="white" textDecoration="underline" textUnderlineOffset="2px" fontWeight="800" _hover={{ opacity: 0.8, color: 'white' }}>Shop What&apos;s New</ChakraLink>
           </Text>
           <Flex gap={4} fontSize="xs" display={{ base: 'none', md: 'flex' }} gridColumn="3" justifyContent="flex-end" whiteSpace="nowrap">
-            <ChakraLink href="/shop" _hover={{ opacity: 0.8 }}>Store Locator</ChakraLink>
-            <ChakraLink href="/shop" _hover={{ opacity: 0.8 }}>Gift Cards</ChakraLink>
-            <ChakraLink href="/shop" _hover={{ opacity: 0.8 }}>Get Help</ChakraLink>
-            <ChakraLink href="/shop" _hover={{ opacity: 0.8 }}>USA</ChakraLink>
+            <ChakraLink href="/shop" color="white" _hover={{ opacity: 0.8, color: 'white' }}>Store Locator</ChakraLink>
+            <ChakraLink href="/shop" color="white" _hover={{ opacity: 0.8, color: 'white' }}>Gift Cards</ChakraLink>
+            <ChakraLink href="/shop" color="white" _hover={{ opacity: 0.8, color: 'white' }}>Get Help</ChakraLink>
+            <ChakraLink href="/shop" color="white" _hover={{ opacity: 0.8, color: 'white' }}>USA</ChakraLink>
           </Flex>
         </Box>
       </Box>
