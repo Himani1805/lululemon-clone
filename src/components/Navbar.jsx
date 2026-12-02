@@ -39,7 +39,7 @@ export default function Navbar() {
   return (
     <Box bg="white" borderBottom="1px solid" borderColor="gray.200" position="sticky" top={0} zIndex={50} boxShadow={scrolled ? '0 6px 24px rgba(0,0,0,0.08)' : 'none'}>
       <Flex px={{ base: 3, md: 6 }} py={3} align="center" gap={3} maxW="1400px" mx="auto">
-        <IconButton display={{ base: 'flex', md: 'none' }} aria-label="Toggle menu" variant="ghost" onClick={() => setOpen(!open)}>
+        <IconButton display={{ base: 'flex', lg: 'none' }} aria-label="Toggle menu" variant="ghost" onClick={() => setOpen(!open)}>
           {open ? <MdClose size={24} /> : <MdMenu size={24} />}
         </IconButton>
 
@@ -50,20 +50,20 @@ export default function Navbar() {
           </Flex>
         </Link>
 
-        <HStack spacing={5} display={{ base: 'none', md: 'flex' }} ml={4}>
+        <HStack gap={{ lg: 4, xl: 5 }} display={{ base: 'none', lg: 'flex' }} ml={{ lg: 3, xl: 4 }}>
           {NAV.map((item) => (
             <Link key={item.label} to={item.to}>
-              <Text fontWeight="700" fontSize="sm" color={item.red ? 'red.600' : 'black'} _hover={{ textDecoration: 'underline' }}>{item.label}</Text>
+              <Text fontWeight="700" fontSize="sm" whiteSpace="nowrap" color={item.red ? 'red.600' : 'black'} _hover={{ textDecoration: 'underline' }}>{item.label}</Text>
             </Link>
           ))}
         </HStack>
 
-        <Flex ml="auto" align="center" gap={2} bg="gray.100" borderRadius="full" px={3} py={1.5} display={{ base: 'none', md: 'flex' }} _focusWithin={{ bg: 'gray.200' }}>
+        <Flex ml="auto" align="center" gap={2} bg="gray.100" borderRadius="full" px={3} py={1.5} display={{ base: 'none', xl: 'flex' }} _focusWithin={{ bg: 'gray.200' }}>
           <MdOutlineSearch size={18} />
           <form onSubmit={submit}><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" style={{ border: 'none', background: 'transparent', outline: 'none', width: 140, fontSize: 13 }} /></form>
         </Flex>
 
-        <Flex align="center" gap={4} ml={{ base: 'auto', md: 2 }}>
+        <Flex align="center" gap={4} ml={{ base: 'auto', xl: 2 }}>
           <Link to="/wishlist" aria-label={`Wishlist, ${wishlist.length} items`}>
             <Box position="relative"><RiHeart2Line size={22} />{wishlist.length > 0 && <Badge position="absolute" top="-8px" right="-10px" bg="black" color="white" borderRadius="full" fontSize="10px" px={1.5}>{wishlist.length}</Badge>}</Box>
           </Link>
@@ -75,7 +75,7 @@ export default function Navbar() {
       </Flex>
 
       {open && (
-        <Box display={{ base: 'block', md: 'none' }} px={4} pb={5} pt={2} borderTop="1px solid" borderColor="gray.100" maxH="70vh" overflowY="auto" bg="white">
+        <Box display={{ base: 'block', lg: 'none' }} px={4} pb={5} pt={2} borderTop="1px solid" borderColor="gray.100" maxH="70vh" overflowY="auto" bg="white">
           <form onSubmit={submit} style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
             <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products…" size="sm" />
             <Button type="submit" size="sm" bg="black" color="white">Go</Button>
