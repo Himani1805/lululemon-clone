@@ -12,9 +12,6 @@ export default function Footer() {
         <Text mt={2} color="gray.300" fontSize="sm" maxW="720px" lineHeight="1.7">
           Shop activewear, bags and accessories. Built with React, Vite and Chakra UI by Himani Sharma.
         </Text>
-        <a href="https://github.com/Himani1805/lululemon-clone" target="_blank" rel="noreferrer" style={{ display: 'inline-block', marginTop: 12, fontSize: 14, fontWeight: 700, textDecoration: 'underline' }}>
-          View source on GitHub
-        </a>
       </Box>
 
       <SimpleGrid columns={{ base: 2, md: 4 }} spacing={{ base: 8, md: 6 }} maxW="1400px" mx="auto" mt={12}>
