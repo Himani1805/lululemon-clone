@@ -17,8 +17,7 @@ export default function Main() {
         <Section_4/>
         <Section_5/>
         <Section_6/>
-        <Section_7/>
-      
+        <Section_7/> 
     </Box>
   )
 }

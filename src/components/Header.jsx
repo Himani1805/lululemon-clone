@@ -1,33 +1,23 @@
 import { Box, Flex, Text } from '@chakra-ui/react'
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { IoLocationOutline } from "react-icons/io5";
-import { HiOutlineGiftTop } from "react-icons/hi2";
-import { IoIosHelpCircleOutline } from "react-icons/io";
-import { TfiWorld } from "react-icons/tfi";
+
+const LINKS = [
+  { label: 'Store Locator', to: '/shop' },
+  { label: 'Gift Cards', to: '/shop' },
+  { label: 'Get Help', to: '/shop' },
+  { label: 'USA', to: '/shop' },
+]
 
 export default function Header() {
   return (
-    <Box>
-      <Flex>
-        <Text>Wrap up gifts the Radio City Rockettes® strut, stretch, and swear by.</Text><Link to='/new'>Shop What's New</Link>
-      </Flex>
-      <Flex justifyContent={"end"} gap={"20px"} alignItems={"center"}>
-        <Flex alignItems={"center"} gap={"8px"} >
-          <IoLocationOutline />
-          <Link>Store Locator</Link>
-        </Flex>
-        <Flex alignItems={"center"} gap={"8px"}>
-          <HiOutlineGiftTop />
-          <Link>Gift Cards</Link>
-        </Flex>
-        <Flex alignItems={"center"} gap={"8px"}>
-          <IoIosHelpCircleOutline />
-          <Link>Get Help</Link>
-        </Flex>
-        <Flex alignItems={"center"} gap={"8px"}>
-          <TfiWorld />
-          <Link>USA</Link>
+    <Box bg="black" color="white" px={4} py={2}>
+      <Flex justifyContent="space-between" align="center" flexWrap="wrap" gap={2}>
+        <Text fontSize="sm"><strong>Wrap up gifts</strong> the Radio City Rockettes® swear by. <Link to="/shop" style={{ textDecoration: 'underline', fontWeight: 700 }}>Shop What's New</Link></Text>
+        <Flex gap={4} fontSize="xs" display={{ base: 'none', md: 'flex' }}>
+          {LINKS.map((link) => (
+            <Link key={link.label} to={link.to}>{link.label}</Link>
+          ))}
         </Flex>
       </Flex>
     </Box>

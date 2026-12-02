@@ -1,4 +1,4 @@
-export const footer_2 = [
+export const Footer_2 = [
 {
     title: "",
     links: ["EMAIL SIGN UP", "CAREERS","LULULEMON X FANATICS","LIKE NEW", "SUSTAINABILITY", "SOCIAL IMPACT", "DIVERSITY AND INCLUSION","LULULEMON APPS", "SITEMAP"],

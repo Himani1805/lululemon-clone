@@ -1,4 +1,4 @@
-export const footer_1 = [
+export const Footer_1 = [
     {
       title: "MY ACCOUNT",
       links: ["Membership Program", "Sign In", "Register", "Order Status", "Returns"],

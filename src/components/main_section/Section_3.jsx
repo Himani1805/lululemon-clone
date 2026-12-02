@@ -3,12 +3,16 @@ import React from 'react'
 
 export default function Section_3() {
   return (
-    <Box>
+    <Box padding={"30px"}>
         <Box>
-            <Heading>Shop popular categories.</Heading>
+            <Heading textAlign={"left"} fontSize={"32px"} fontWeight={"bolder"} padding={"20px 0px"}>Shop popular categories.</Heading>
+            <Flex gap={"30px"} _hover={{textAlign:"red"}} >
+                <Link fontSize="l" fontWeight="bold" color={"black"}display="inline-block">Women's </Link>
+                <Link fontSize="l" fontWeight="bold" color={"black"} display="inline-block">Men's</Link>
+            </Flex>
+            <hr />
         </Box>
-        <Flex>
-            <Link>Women's</Link>
+        <Flex gap={"20px"} textAlign={"center"} fontWeight={"500"} paddingTop={"20px"}>
             <Box>
                 <Image src='public\images\ShopCategories_W_Hoodies.webp' />
                 <Text>Hoodies & Sweatshirts</Text>
@@ -34,8 +38,7 @@ export default function Section_3() {
                 <Text>Coats & Jackets</Text>
             </Box>
         </Flex>
-        <Flex>
-            <Text><a href="#">Men's</a></Text>
+        <Flex gap={"20px"} textAlign={"center"} fontWeight={"500"}>
             <Box>
                 <Image src='public\images\ShopCategories_M_Hoodies.webp' />
                 <Text>Hoodies & Sweatshirts</Text>

@@ -1,39 +1,43 @@
+import { Box, Button, Flex, HStack, Input, Text } from '@chakra-ui/react'
+import React from 'react'
+import { Link } from 'react-router-dom'
+import { FaRegCircleUser } from 'react-icons/fa6'
+import { RiHeart2Line } from 'react-icons/ri'
+import { BsCart } from 'react-icons/bs'
+import { MdOutlineSearch } from 'react-icons/md'
 
-import { Box, Button, Flex, HStack, Input } from "@chakra-ui/react";
-import React from "react";
-import { FaRegCircleUser } from "react-icons/fa6";
-import { RiHeart2Line } from "react-icons/ri";
-import { BsCart } from "react-icons/bs";
-import { MdOutlineSearch } from "react-icons/md";
+const NAV = [
+  { label: 'Women', to: '/shop' },
+  { label: 'Men', to: '/shop' },
+  { label: 'Accessories', to: '/shop' },
+  { label: 'Shoes', to: '/shop' },
+  { label: "What's New", to: '/shop' },
+  { label: 'Gifts', to: '/shop', red: true },
+]
 
-
-
-const Navbar = () => {
+export default function Navbar() {
   return (
-    <Flex>
-      <Flex width={"100%"} justifyContent={"space-evenly"} >
-        <Flex width={"15%"} >
-          <img src="https://corporate.lululemon.com/~/media/Images/L/Lululemon/logo/logo-black-full.svg" alt="logo" width={"160px"} />
-        </Flex>
-        <Flex width={"60%"} listStyleType={"none"} gap={"20px"} fontWeight={"700"} alignItems={"center"} marginLeft={"20px"}>
-          <a href="#"><li>Women</li></a>
-          <a href="#"><li>Men</li></a>
-          <a href="#"> <li>Accessories</li></a>
-          <a href="#"> <li>Shoes</li></a>
-          <a href="#"> <li>What's New</li></a>
-          <a href="#"> <li style={{ color: "red" }}>Gifts</li></a>
-        </Flex>
-        <Flex width={"30%"} alignItems={"center"} gap={"20px"} justifyContent={"space-evenly"}>
-          <Button backgroundColor={"white"} border={"1px solid black"} width={"8/12"} py={"24px"} color={"black"}><MdOutlineSearch />
-            {"Search"}</Button>
-          <FaRegCircleUser size={"25px"} />
-          <RiHeart2Line size={"25px"} />
-          <BsCart size={"25px"} />
-        </Flex>
+    <Flex bg="white" borderBottom="1px solid" borderColor="gray.200" px={{ base: 3, md: 6 }} py={3} align="center" gap={4}>
+      <Link to="/">
+        <img src="https://corporate.lululemon.com/~/media/Images/L/Lululemon/logo/logo-black-full.svg" alt="lululemon" width="140" />
+      </Link>
+      <HStack spacing={5} display={{ base: 'none', md: 'flex' }}>
+        {NAV.map((item) => (
+          <Link key={item.label} to={item.to}>
+            <Text fontWeight="700" fontSize="sm" color={item.red ? 'red.600' : 'black'} _hover={{ textDecoration: 'underline' }}>
+              {item.label}
+            </Text>
+          </Link>
+        ))}
+      </HStack>
+      <Flex ml="auto" align="center" gap={4}>
+        <Link to="/shop">
+          <Button size="sm" variant="outline" colorScheme="black" leftIcon={<MdOutlineSearch />}>Search</Button>
+        </Link>
+        <Link to="/wishlist" aria-label="Wishlist"><RiHeart2Line size={22} /></Link>
+        <Link to="/cart" aria-label="Cart"><BsCart size={22} /></Link>
+        <FaRegCircleUser size={22} />
       </Flex>
     </Flex>
-  );
-};
-
-export default Navbar;
-
+  )
+}

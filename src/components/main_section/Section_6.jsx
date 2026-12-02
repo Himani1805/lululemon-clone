@@ -3,10 +3,10 @@ import React from 'react'
 
 export default function Section_6() {
   return (
-    <Box>
-        <Heading>One for them, make it two.</Heading>
-        <Flex flexWrap={"wrap"} gap={"20px"} mx={"auto"} textAlign={"left"}>
-            <Box border={"2px solid red"} width={"20%"}>
+    <Box textAlign={"center"}>
+        <Heading fontSize={"48px"} fontWeight={"bolder"} textAlign={"center"}>One for them, make it two.</Heading>
+        <Flex flexWrap={"wrap"} gap={"20px"} mx={"auto"} textAlign={"left"} padding={"50px"} justifyContent={"center"}>
+            <Box width={"20%"}>
                     <Image src='public\images\LU9BG1S_027597_1.webp' />
                     <Flex justifyContent={"space-between"}>
                         <Text>Everywhere Belt Bag 1L</Text>
@@ -63,7 +63,7 @@ export default function Section_6() {
                     </Flex>
             </Box>
         </Flex>
-        <Button>SHOP GIFTS under $50 </Button>   
+        <Button backgroundColor={"white"} color={"black"} border={"1px solid black"} width={"205px"} padding={"26px 50px"} fontWeight={"650"}  _hover={{bg:"black",color:"white"}}>SHOP GIFTS UNDER $50 </Button>   
     </Box>
   )
 }

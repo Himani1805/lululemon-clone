@@ -1,11 +1,19 @@
 import React from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Main from '../components/main_section/Main'
+import CartPage from '../pages/CartPage'
+import ProductPage from '../pages/ProductPage'
+import ShopPage from '../pages/ShopPage'
+import WishlistPage from '../pages/WishlistPage'
 
 export default function AppRouter() {
   return (
     <Routes>
-      <Route path='/' element={<Main/>}/>
+      <Route path='/' element={<Main />} />
+      <Route path='/shop' element={<ShopPage />} />
+      <Route path='/product/:id' element={<ProductPage />} />
+      <Route path='/cart' element={<CartPage />} />
+      <Route path='/wishlist' element={<WishlistPage />} />
     </Routes>
   )
 }
