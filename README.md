@@ -1,6 +1,6 @@
 # Lululemon Clone
 
-**Live:** https://lululemon-clone.vercel.app
+**Live:** https://lululemon-clone-himani.vercel.app
 
 ## About
 
