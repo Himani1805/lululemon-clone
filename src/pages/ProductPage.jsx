@@ -85,7 +85,7 @@ export default function ProductPage() {
       {related.length > 0 && (
         <Box mt={{ base: 12, md: 16 }}>
           <Heading fontSize={{ base: '22px', md: '28px' }} fontWeight="800" lineHeight="1.3">You may also like</Heading>
-          <SimpleGrid columns={{ base: 2, md: 4 }} spacingX={{ base: 4, md: 8 }} spacingY={{ base: 8, md: 12 }} mt={6}>
+          <SimpleGrid columns={{ base: 2, md: 4 }} columnGap={{ base: '14px', sm: '18px', md: '24px' }} rowGap={{ base: '28px', md: '40px' }} mt={8}>
             {related.map((p, i) => <ProductCard key={p.id} product={p} lazy={i > 1} />)}
           </SimpleGrid>
         </Box>

@@ -14,7 +14,7 @@ export default function Section_1() {
         </Text>
       </Flex>
 
-      <SimpleGrid columns={{ base: 1, md: 2 }} spacing={{ base: 10, md: 8 }}>
+      <SimpleGrid columns={{ base: 1, md: 2 }} columnGap={{ base: '0', md: '32px' }} rowGap={{ base: '40px', md: '32px' }}>
         <Box>
           <Box borderRadius="16px" overflow="hidden" bg="gray.50" border="1px solid" borderColor="gray.100">
             <Image src="/images/MediaAction_D_Leggings.webp" alt="Wunder Train leggings" w="100%" aspectRatio="4/3" objectFit="cover" />

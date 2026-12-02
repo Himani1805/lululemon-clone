@@ -41,6 +41,16 @@ main section, main [data-scroll] {
   will-change: transform;
 }
 
+/* Grid gap fallback — Chakra SimpleGrid needs explicit gap in v3.
+   Ensures cards never stick even if a grid misses the gap prop. */
+[data-gap-grid] {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 768px) {
+  [data-gap-grid] { gap: 24px 28px; }
+}
+
 /* Hide horizontal scrollbar on category rows, keep touch scroll */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

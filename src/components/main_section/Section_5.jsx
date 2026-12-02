@@ -10,7 +10,7 @@ export default function Section_5() {
         <Heading mt={3} fontSize={{ base: '26px', md: '36px' }} fontWeight="800" lineHeight="1.3">Our favourite gifts for your favourite people.</Heading>
       </Box>
 
-      <SimpleGrid columns={{ base: 1, md: 2 }} spacing={{ base: 10, md: 8 }} mt={{ base: 8, md: 10 }}>
+      <SimpleGrid columns={{ base: 1, md: 2 }} columnGap={{ base: '0', md: '32px' }} rowGap={{ base: '40px', md: '32px' }} mt={{ base: 8, md: 10 }}>
         <Box>
           <Box borderRadius="18px" overflow="hidden" bg="gray.50" border="1px solid" borderColor="gray.100">
             <Image src="/images/MediaAction_D_GiftsForHer.webp" alt="Gifts for her" w="100%" aspectRatio="16/11" objectFit="cover" loading="lazy" decoding="async" />

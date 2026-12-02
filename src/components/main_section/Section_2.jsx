@@ -13,7 +13,7 @@ export default function Section_2() {
       <Heading mt={3} fontWeight="800" fontSize={{ base: '30px', sm: '38px', md: '48px' }} lineHeight="1.25">The Wunder lineup.</Heading>
       <Text mt={3} color="gray.600">Iconic leggings, loved by all.</Text>
 
-      <SimpleGrid columns={{ base: 2, sm: 2, md: 4 }} spacingX={{ base: 4, md: 8 }} spacingY={{ base: 8, md: 12 }} mt={{ base: 8, md: 10 }} textAlign="left">
+      <SimpleGrid columns={{ base: 2, sm: 2, md: 4 }} columnGap={{ base: '14px', sm: '18px', md: '24px' }} rowGap={{ base: '28px', md: '40px' }} mt={{ base: 8, md: 10 }} textAlign="left">
         {LINEUP.map((p, i) => (
           <ProductCard key={p.id} product={p} lazy={i > 1} />
         ))}

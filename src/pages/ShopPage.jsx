@@ -66,7 +66,7 @@ export default function ShopPage() {
           <Button mt={6} bg="black" color="white" borderRadius="full" onClick={() => { setQ(''); setCategory('All') }}>Clear filters</Button>
         </Box>
       ) : (
-        <SimpleGrid columns={{ base: 2, sm: 2, md: 3, lg: 4 }} spacingX={{ base: 4, md: 8 }} spacingY={{ base: 8, md: 12 }} mt={8}>
+        <SimpleGrid columns={{ base: 2, sm: 2, md: 3, lg: 4 }} columnGap={{ base: '14px', sm: '18px', md: '24px' }} rowGap={{ base: '28px', md: '40px' }} mt={10}>
           {list.map((p, i) => <ProductCard key={p.id} product={p} lazy={i > 3} />)}
         </SimpleGrid>
       )}

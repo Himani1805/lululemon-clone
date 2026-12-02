@@ -51,7 +51,7 @@ export default function Section_3() {
         </Flex>
       </Flex>
 
-      <SimpleGrid columns={{ base: 2, sm: 3, lg: 6 }} spacing={{ base: 3, md: 5 }} mt={{ base: 6, md: 8 }}>
+      <SimpleGrid columns={{ base: 2, sm: 3, lg: 6 }} columnGap={{ base: '12px', md: '18px' }} rowGap={{ base: '24px', md: '32px' }} mt={{ base: 6, md: 8 }}>
         {items.map((item) => (
           <Link key={item.label} to="/shop">
             <Box textAlign="center">
