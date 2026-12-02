@@ -6,7 +6,7 @@ import Header from './components/Header'
 
 export default function App() {
   return (
-    <div>
+    <div style={{ background: '#FFFFFF', color: '#111827' }}>
       <Header />
       <Navbar />
       <AppRouter />

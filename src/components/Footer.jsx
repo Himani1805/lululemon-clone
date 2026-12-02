@@ -1,128 +1,38 @@
-import React from 'react';
-import { Footer_1 } from '/src/assets/statics/js/Footer/Footer_1.js';
-import { Footer_2 } from '/src/assets/statics/js/Footer/Footer_2.js';
+import { Box, Flex, SimpleGrid, Text } from '@chakra-ui/react'
+import React from 'react'
+import { Link } from 'react-router-dom'
+import { Footer_1 } from '../assets/statics/js/Footer/Footer_1.js'
+import { Footer_2 } from '../assets/statics/js/Footer/Footer_2.js'
 
-import { Box, Flex, VStack, Text, HStack } from '@chakra-ui/react';
-import { Link } from 'react-router-dom';
-
-  // const sections = [
-  //   {
-  //     title: "MY ACCOUNT",
-  //     links: ["Membership Program", "Sign In", "Register", "Order Status", "Returns"],
-  //   },
-  //   {
-  //     title: "HELP",
-  //     links: [
-  //       "Ordering",
-  //       "Returns and Refunds",
-  //       "Shipping and Delivery",
-  //       "Payment",
-  //       "Redeem Gift Cards",
-  //       "Programs and Discounts",
-  //       "Services",
-  //       "Product and Sizing",
-  //       "Stores",
-  //        "Account"
-  //     ],
-  //   },
-  //   {
-  //     title: "ABOUT US",
-  //     links: [
-  //       "Our Business",
-  //       "Media",
-  //       "Investors",
-  //       "Strategic Sales",
-  //       "Affiliates and Creators",
-  //       "Sweat Collective",
-  //     ],
-  //   },
-  //   {
-  //     title: "CONTACT US",
-  //     links: ["Live Chat", "Contact Us"],
-  //   },
-  //   {
-  //     title: "",
-  //     links: ["EMAIL SIGN UP", "CAREERS","LULULEMON X FANATICS","LIKE NEW", "SUSTAINABILITY", "SOCIAL IMPACT", "DIVERSITY AND INCLUSION","LULULEMON APPS", "SITEMAP"],
-  //   },
-  //   {
-  //     title: "",
-  //     links: ["GIFT CARDS","STORE LOCATOR",
-  //       "Accessibility Statement",
-  //       "Privacy Policy",
-  //       "Your Privacy Choices",
-  //       "California Consumer Privacy Act (CCPA) Opt-Out Icon",
-  //       "California Privacy Rights",
-  //       "California Transparency Act",
-  //     ],
-  //   },
-  //   {
-  //     title: "Follow Us",
-  //     links: ["Twitter", "Pinterest", "YouTube", "Facebook", "Instagram"],
-  //   },
-  // ];
-export  const Footer = () => {
-    return (
-      <Box bg="white" color="black" py={8} px={4}>
-        <Flex
-          direction={{ base: "column", md: "row" }}
-          justify="space-between"
-          maxW="6xl"
-          mx="auto"
-          gap={8}
-        >
-          {Footer_1.map((section, idx) => (
-            <VStack align="flex-start" key={idx} spacing={3}>
-              <Text fontSize="lg" fontWeight="bold" textTransform="uppercase">
-                {section.title}
-              </Text>
-              {section.links.map((link, index) => (
-                <Link href="#" key={index} _hover={{ textDecoration: "underline" }}>
-                  {link}
-                </Link>
+export default function Footer() {
+  return (
+    <Box bg="white" color="black" py={10} px={{ base: 4, md: 6 }} borderTop="1px solid" borderColor="gray.200">
+      <SimpleGrid columns={{ base: 2, sm: 2, md: 4 }} spacing={{ base: 8, md: 6 }} maxW="1400px" mx="auto">
+        {Footer_1.map((section) => (
+          <Box key={section.title}>
+            <Text fontSize="sm" fontWeight="800" textTransform="uppercase" letterSpacing="0.05em">{section.title}</Text>
+            <Flex direction="column" gap={2} mt={3}>
+              {section.links.map((link) => (
+                <Link key={link} to="/shop" style={{ fontSize: 'sm', color: '#374151' }}>{link}</Link>
               ))}
-            </VStack>
-          ))}
-        </Flex>
-  
-        <Flex
-          direction={{ base: "column", md: "row" }}
-          justify="space-between"
-          maxW="6xl"
-          mx="auto"
-          gap={8}
-        >
-          {
-            Footer_2.map((el,idx)=>{
-              return <Box key={idx} spacing={3} align="flex-start">
-                <Link to={el.title} fontSize="lg" fontWeight="bold" textTransform="uppercase">{el.title}</Link>
-                {
-                  el.links.map((e,i)=>{
-                    return <Box key={i} fontWeight={idx==0?"bold":"normal"}>
-                      <Link to={e} key={i} _hover={{ textDecoration: "underline" }}>{e}</Link>
-                    </Box>
-                  })
-                }
-              </Box>
-            })
-          } 
+            </Flex>
+          </Box>
+        ))}
+      </SimpleGrid>
 
-
-          {/* {Footer_2.map((section, idx) => (
-            <HStack align="flex-start" key={idx} spacing={1} wrap="wrap">
-              {section.links.map((link, index) => (
-                <Link href="#" key={index} _hover={{ textDecoration: "underline" }}>
-                  {link}
-                </Link>
+      <SimpleGrid columns={{ base: 1, md: 3 }} spacing={8} maxW="1400px" mx="auto" mt={10} pt={8} borderTop="1px solid" borderColor="gray.100">
+        {Footer_2.map((el, idx) => (
+          <Box key={idx}>
+            <Flex direction="column" gap={2}>
+              {el.links.map((link) => (
+                <Link key={link} to="/shop" style={{ fontSize: 'sm', fontWeight: '700', color: '#111827' }}>{link}</Link>
               ))}
-            </HStack>
-          ))} */}
-        </Flex>
-      </Box>
-    );
-  };
-    
- 
+            </Flex>
+          </Box>
+        ))}
+      </SimpleGrid>
 
-  
-export default Footer;
-
+      <Text mt={10} textAlign="center" fontSize="xs" color="gray.500">© 2025 lululemon-clone — Demo project for learning. Not affiliated with lululemon.</Text>
+    </Box>
+  )
+}

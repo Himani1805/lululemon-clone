@@ -28,30 +28,37 @@ export default function CartPage() {
   }
 
   return (
-    <Box maxW="900px" mx="auto" px={4} py={10}>
-      <Heading>Your bag ({cart.reduce((s, i) => s + i.qty, 0)})</Heading>
+    <Box maxW="900px" mx="auto" px={{ base: 4, md: 6 }} py={{ base: 6, md: 10 }}>
+      <Heading fontSize={{ base: '2xl', md: '3xl' }}>Your bag ({cart.reduce((s, i) => s + i.qty, 0)})</Heading>
+
       <Flex direction="column" gap={4} mt={8}>
         {cart.map((item) => (
-          <Flex key={item.key} gap={4} border="1px solid" borderColor="gray.200" borderRadius="12px" p={4} bg="white" align="center">
-            <Image src={item.src} alt={item.name} w="90px" h="90px" objectFit="cover" borderRadius="8px" />
-            <Box flex="1">
-              <Text fontWeight="600">{item.name}</Text>
+          <Flex key={item.key} direction={{ base: 'column', sm: 'row' }} gap={4} border="1px solid" borderColor="gray.200" borderRadius="12px" p={4} bg="white" align={{ base: 'flex-start', sm: 'center' }}>
+            <Image src={item.src} alt={item.name} w={{ base: '100%', sm: '90px' }} h={{ base: '180px', sm: '90px' }} objectFit="cover" borderRadius="8px" />
+            <Box flex="1" w="100%">
+              <Text fontWeight="600" fontSize={{ base: 'sm', md: 'md' }}>{item.name}</Text>
               <Text fontSize="sm" color="gray.600">Size {item.size} · {item.priceLabel}</Text>
-              <Flex gap={2} mt={2} align="center">
+              <Flex gap={2} mt={2} align="center" flexWrap="wrap">
                 <Button size="xs" variant="outline" onClick={() => updateQty(item.key, item.qty - 1)}>−</Button>
                 <Text fontWeight="bold">{item.qty}</Text>
                 <Button size="xs" variant="outline" onClick={() => updateQty(item.key, item.qty + 1)}>+</Button>
-                <Button size="xs" variant="ghost" colorScheme="red" ml={3} onClick={() => removeFromCart(item.key)}>Remove</Button>
+                <Button size="xs" variant="ghost" colorScheme="red" ml={2} onClick={() => removeFromCart(item.key)}>Remove</Button>
               </Flex>
             </Box>
-            <Text fontWeight="bold">${item.price * item.qty}</Text>
+            <Text fontWeight="bold" fontSize={{ base: 'md', sm: 'lg' }} alignSelf={{ base: 'flex-start', sm: 'center' }}>${item.price * item.qty}</Text>
           </Flex>
         ))}
       </Flex>
-      <Flex justify="space-between" mt={8} align="center">
-        <Text fontSize="lg" fontWeight="bold">Total: ${cartTotal}</Text>
-        <Button size="lg" bg="black" color="white" onClick={() => setPlaced(true)}>Checkout</Button>
+
+      <Flex direction={{ base: 'column', sm: 'row' }} gap={4} justify="space-between" mt={8} align={{ base: 'stretch', sm: 'center' }}>
+        <Box>
+          <Text fontSize="lg" fontWeight="bold">Total: ${cartTotal}</Text>
+          <Text fontSize="xs" color="gray.500">Shipping & taxes calculated at checkout</Text>
+        </Box>
+        <Button size="lg" bg="black" color="white" _hover={{ bg: 'gray.800' }} onClick={() => setPlaced(true)}>Checkout</Button>
       </Flex>
+
+      <Link to="/shop"><Button mt={6} variant="ghost">← Continue shopping</Button></Link>
     </Box>
   )
 }

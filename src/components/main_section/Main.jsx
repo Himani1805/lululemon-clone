@@ -1,4 +1,4 @@
-import { Box, Flex } from '@chakra-ui/react'
+import { Box } from '@chakra-ui/react'
 import React from 'react'
 import Section_1 from './Section_1'
 import Section_2 from './Section_2'
@@ -11,13 +11,13 @@ import Section_7 from './Section_7'
 export default function Main() {
   return (
     <Box>
-        <Section_1/>
-        <Section_2/>
-        <Section_3/>
-        <Section_4/>
-        <Section_5/>
-        <Section_6/>
-        <Section_7/> 
+      <Section_1 />
+      <Section_2 />
+      <Section_3 />
+      <Section_4 />
+      <Section_5 />
+      <Section_6 />
+      <Section_7 />
     </Box>
   )
 }
